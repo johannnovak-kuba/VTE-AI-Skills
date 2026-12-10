@@ -1,0 +1,22 @@
+# Guidelines (reference text)
+
+The single source of truth, readable by humans and by the AI. Skills and instructions point here; they do not duplicate this text.
+
+- One concern per file, short and actionable, with concrete paths and commands.
+- No ticket narrative: ticket-specific findings belong in the ticket notes, not here.
+- Scripts do not live here: they belong to the skill that runs them (`skills/<name>/scripts/`).
+
+## Layout and migration map
+
+| Folder | Content | Migrated from |
+|---|---|---|
+| `common/` | Source control, file encoding, Obsidian notes, Git branches, API documentation (Stoplight), secrets, abbreviations | Johann: `Session Start.md`, `File Encoding.md`, `Obsidian Notes.md`, `Git Branches.md`, `API Documentation.md`, `Abbreviations.md`; Eloi: secret rules |
+| `method/` | Session modes, chantier (scoping, breakdown NRAD/I/NRFI/V, parent note), estimates, Jira cards, manual and API test scenarios, end of task | Eloi: `METHODE`, `CADRAGE`, `DECOUPAGE-JIRA`, `REGLES-GENERALES`, `MODELES`; Nico: `10 - Cadrage et JIRA` |
+| `tasks/` | Task families: investigation, development, API and data, frontend, review and delivery, architecture | Nico: folders `20` to `90` |
+| `software/wssales/` | Build, coding style, tests, harness, dump analysis, error codes, KubaCache, TestAuto | Johann: `WSSales\*.md` |
+| `software/sbi/` | Database overview, card and profile schema | Johann: `SBI\*.md` |
+| `software/tpvblack/` | Finding a dialog and its class, skin XML | Johann: `TPVC\*.md` |
+| `software/hal/` | HAL / KubaPay device contract | To write |
+| `software/wscustomer/` | Customer web service | To write |
+
+Each `software/<name>/` folder starts with a `README.md` holding the repository sheet (paths, build, tests, protected files, expected local files), as in Eloi's `DEPOTS.md`.

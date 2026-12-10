@@ -1,0 +1,14 @@
+# Instructions (always loaded)
+
+Every `*.instructions.md` file in this folder and its subfolders is loaded in **every** Copilot session, through the `COPILOT_CUSTOM_INSTRUCTIONS_DIRS` environment variable (see the root README). Other files, such as this README, are ignored.
+
+Keep these files **short**: they cost context in every session. Put details in `guidelines/` and let skills load them on demand.
+
+## Planned files (phase 2)
+
+| File | Content | Source |
+|---|---|---|
+| `00-core.instructions.md` | Assistant behaviour: facts vs hypotheses vs decisions, no invention, token economy, verification, communication | Nico, master prompt (condensed) |
+| `10-rules.instructions.md` | Non-negotiables: source control (commits only in a dedicated worktree, opt-in, never push), autonomy mode asked at session start, questions, secrets, encoding pointer, end of task | Johann + Eloi |
+
+Rule of thumb: a rule goes here only if missing it once would cause damage (lost data, commit, leaked secret, corrupted encoding). Everything else is a skill.

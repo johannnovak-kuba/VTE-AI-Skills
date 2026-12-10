@@ -1,0 +1,38 @@
+# Decisions
+
+Team decisions for this repository. Add new ones at the bottom with the next number; never renumber. The original proposal and correspondence table: [proposal-2026-11.md](proposal-2026-11.md).
+
+## Accepted
+
+| # | Decision | Date | From |
+|---|---|---|---|
+| D1 | Autonomy is a **toggle per session**, asked at startup, defaulting to the user's stored preference: *step-by-step* (plan, then ask before each step) or *autonomous* (reversible local actions without confirmation) | 2026-11-30 | Johann |
+| D2 | Guidelines and skills are written in **English** | 2026-11-30 | Johann |
+| D3 | Estimates: **short range** (assumptions, confidence) after each analysis for simple or medium tasks; **detailed per-item table** (human hours at 8 h/day, Copilot credits, full-Copilot time) for large tasks or tasks with many dependencies | 2026-11-30 | Johann |
+| D4 | Ticket note has two sections: **Overview**, oldest step first, and **Journal**, newest first | 2026-11-30 | Johann |
+| D5 | Every task starts in **normal mode**. At ≥ 3 subtasks, ≥ 2 repos/components or more than ~2 person-days, the AI **proposes** (never imposes) **chantier mode**: a scoping session producing a parent note (overview, decisions, subtask table with NRAD/I/NRFI/V, dependencies, estimates, status). Each subtask is then a normal session with its own note linked to the parent. No pilot session for now | 2026-11-30 | Johann |
+| D6 | Kept from Eloi: NRAD/I/NRFI/V breakdown, at most 6 files and 1,000 diff lines per batch, all questions in one exchange at scoping, Jira writes only after explicit approval, commit message `[KUBA-xxx] CODE : message` | 2026-11-30 | Johann |
+| D7 | Kept from Nico: master prompt as the core; facts vs hypotheses vs decisions; no invented APIs, fields or results; token economy; task prompts | 2026-11-30 | Johann |
+| D8 | Kept from Johann: encoding-safe edit tooling, memory ↔ guideline sync, software knowledge folders | 2026-11-30 | Johann |
+| D9 | `VTE-AI-Skills` is the single source; layout `instructions/`, `guidelines/`, `skills/`, `templates/`, `tools/`, `docs/` | 2026-12-10 | Johann |
+| D10 | Skill names follow the open Agent Skills specification: lowercase `a-z0-9` and hyphens, 64 characters maximum, `name` = folder name | 2026-12-10 | Johann |
+| D11 | Naming: `kuba-<skill>` (cross-project) and `kuba-<software>-<skill>` with software in `wssales`, `sbi`, `tpvblack`, `hal`, `wscustomer`; about 3 words maximum after the prefixes | 2026-12-10 | Johann |
+| D12 | A skill is named after its **purpose**, never after a ticket number or a one-off client request | 2026-12-10 | Johann |
+| D13 | Nico's task prompts are grouped **by family** (about 7 skills) | 2026-12-10 | Johann, colleague |
+| D14 | `guidelines/*.md` is the reference text; skills **point** to it rather than duplicate it | 2026-12-10 | colleague |
+| D15 | Installation: clone the repository anywhere, then run `Install.ps1` at its root (PowerShell 7+ required; it throws otherwise). It runs `copilot skill add <repo>\skills` and appends `<repo>\instructions` to `COPILOT_CUSTOM_INSTRUCTIONS_DIRS` (comma-separated; `;` loads nothing). No absolute paths in the repository. Do not use `copilot skill add <url>`, which fetches only one `SKILL.md` | 2026-12-10 | colleague, verified |
+| D16 | Source control: the AI may commit **only in a dedicated worktree**, never in the user's working copy, and never pushes. **Opt-in per user**; default is no commit at all | 2026-12-10 | colleague (compromise) |
+
+## Clarifications
+
+- **D5 thresholds do not block anything**: they only make the AI propose chantier mode during analysis. Long tasks run normally in autonomous mode (D1).
+- Only `*.instructions.md` files are loaded from the instructions folder (verified with `copilot instruction list`, CLI 1.0.124).
+- Copilot CLI accepts underscores in skill names, but the open standard does not; hyphens keep skills portable to other tools (D10).
+
+## Open
+
+| # | Question |
+|---|---|
+| Q1 | Which AI clients does each team member use (Copilot CLI, VS Code, other)? Check that instructions and skills load in each |
+| Q2 | Are the D5 thresholds right (3 subtasks / 2 repos / 2 person-days)? |
+| Q3 | Should the repository move from a personal GitHub account to a KUBA organisation? |

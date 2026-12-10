@@ -1,0 +1,27 @@
+* text=auto
+
+*.md     text eol=lf
+*.py     text eol=lf
+*.json   text eol=lf
+*.yml    text eol=lf
+*.yaml   text eol=lf
+*.sh     text eol=lf
+.gitignore     text eol=lf
+.gitattributes text eol=lf
+
+*.ps1    text eol=crlf
+*.psm1   text eol=crlf
+*.psd1   text eol=crlf
+*.bat    text eol=crlf
+*.cmd    text eol=crlf
+
+# Sample source files kept byte-for-byte (encoding examples, Win1252/BOM)
+*.cpp    -text
+*.h      -text
+*.hpp    -text
+*.cs     -text
+
+*.png    binary
+*.jpg    binary
+*.pdf    binary
+*.zip    binary
