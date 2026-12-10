@@ -3,7 +3,7 @@
     Registers VTE-AI-Skills in GitHub Copilot CLI for the current Windows user. Requires PowerShell 7+.
 
 .DESCRIPTION
-    All paths are resolved from this script's location: clone the repository anywhere, then run it.
+    All paths are resolved from this script's location (<repo>\tools): clone the repository anywhere, then run it.
 
     Install:
       - registers <repo>\skills as a Copilot skill directory ("copilot skill add"; running it twice is harmless);
@@ -17,14 +17,14 @@
     Remove the registrations instead of adding them.
 
 .EXAMPLE
-    .\Install.ps1 -WhatIf
+    .\tools\Install.ps1 -WhatIf
     Shows what would change, changes nothing.
 
 .EXAMPLE
-    .\Install.ps1
+    .\tools\Install.ps1
 
 .EXAMPLE
-    .\Install.ps1 -Uninstall
+    .\tools\Install.ps1 -Uninstall
 #>
 [CmdletBinding(SupportsShouldProcess)]
 param(
@@ -34,12 +34,13 @@ param(
 $ErrorActionPreference = 'Stop'
 
 if ($PSVersionTable.PSVersion.Major -lt 7) {
-    throw "PowerShell 7 or later is required (current: $($PSVersionTable.PSVersion)). Install it with 'winget install Microsoft.PowerShell', then run: pwsh -File .\Install.ps1"
+    throw "PowerShell 7 or later is required (current: $($PSVersionTable.PSVersion)). Install it with 'winget install Microsoft.PowerShell', then run: pwsh -File .\tools\Install.ps1"
 }
 
 $envName      = 'COPILOT_CUSTOM_INSTRUCTIONS_DIRS'
-$skillsDir    = Join-Path $PSScriptRoot 'skills'
-$instructions = Join-Path $PSScriptRoot 'instructions'
+$repoRoot     = Split-Path -Parent $PSScriptRoot
+$skillsDir    = Join-Path $repoRoot 'skills'
+$instructions = Join-Path $repoRoot 'instructions'
 
 function Get-NormalizedPath([string]$Path) {
     [IO.Path]::GetFullPath($Path).TrimEnd('\')

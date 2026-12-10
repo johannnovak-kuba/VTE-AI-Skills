@@ -1,8 +1,28 @@
 # Skills
 
-One folder per skill: `<skill-name>/SKILL.md`, plus optional `scripts/`, `references/` and `assets/`. Naming and writing rules: see the root README.
+One folder per skill: `<skill-name>/SKILL.md`, plus optional `scripts/`, `references/` and `assets/`. The whole folder is registered in Copilot CLI by [`tools/Install.ps1`](../tools/README.md); a new skill is picked up without reinstalling.
 
-Register this folder once with `copilot skill add <repo>\skills`.
+## Naming convention
+
+Skills follow the open [Agent Skills specification](https://agentskills.io/specification).
+
+| Rule | Detail |
+|---|---|
+| Characters | Lowercase `a-z`, `0-9` and hyphens only. No underscore, no uppercase, no `--`, no leading or trailing hyphen |
+| Length | 64 characters maximum; aim for at most 3 words after the prefixes |
+| Folder | The `name` field in `SKILL.md` must equal the folder name |
+| Cross-project skill | `kuba-<skill>`, e.g. `kuba-code-edit`, `kuba-obsidian-note` |
+| Software skill | `kuba-<software>-<skill>`, e.g. `kuba-wssales-test-harness` |
+| Purpose, not request | A skill is named after its purpose, never after a ticket number or a one-off client request |
+
+## Writing a skill
+
+1. Copy [`templates/skill/SKILL.md`](../templates/skill/SKILL.md) to `skills/<skill-name>/SKILL.md`.
+2. Write the `description`: **what** the skill does and **when** to use it, with the keywords a user would type. The agent picks skills from this text only.
+3. Keep `SKILL.md` short: steps and pointers. Put the reference text in `guidelines/` and link it with a relative path (`../../guidelines/...`).
+4. Put the scripts in `skills/<skill-name>/scripts/` and call them with paths relative to the skill folder.
+5. Add `disable-model-invocation: true` if the skill must only run on an explicit `/<skill-name>` (e.g. `kuba-chantier`).
+6. Never commit secrets, tokens, personal data or machine-specific config: provide a `*.example.json` instead.
 
 ## Planned skills
 

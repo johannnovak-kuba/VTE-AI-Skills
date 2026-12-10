@@ -4,38 +4,24 @@ Shared AI knowledge for KUBA software development (VTE team): always-on instruct
 
 It merges three earlier sources: Eloi's `METHODE-GENERIQUE` (multi-session "chantier" method), Nico's `IA` (master prompt and task prompts) and Johann's `IA Guidelines` (persistent rules, encoding tools, project knowledge). Decisions and open questions: [docs/decisions.md](docs/decisions.md).
 
-## Layers
+## What's in the repository
 
-| Layer | Folder | Loaded | Content |
+| Folder | What it holds | When the AI reads it | Go there to… |
 |---|---|---|---|
-| Instructions | [`instructions/`](instructions/) | Always, in every session | Core behaviour and non-negotiable rules (never commit outside a dedicated worktree, autonomy mode, secrets, encoding pointer) |
-| Guidelines | [`guidelines/`](guidelines/) | When a skill or instruction points to them | Reference text: the single source of truth, readable by humans |
-| Skills | [`skills/`](skills/) | When the task matches the skill description, or with `/<skill-name>` | A `SKILL.md` that points to the guidelines, plus the scripts it needs |
+| [`instructions/`](instructions/README.md) | `*.instructions.md`: core behaviour and non-negotiable rules (commits, autonomy mode, secrets, encoding) | **Always**, in every session | change a rule that applies to everyone |
+| [`guidelines/`](guidelines/README.md) | Reference text, the single source of truth: `common/` cross-project rules · `method/` how to work ([workflows](guidelines/method/workflows.md), chantier, estimates, tests) · `tasks/` task families · `software/<name>/` wssales, sbi, tpvblack, hal, wscustomer | When a skill or instruction points to it | read or fix how something is done |
+| [`skills/`](skills/README.md) | One folder per skill: `SKILL.md` (points to the guidelines) + `scripts/` | When the task matches the skill's description, or on `/<skill-name>` | add or change a skill ([naming and writing rules](skills/README.md#naming-convention)) |
+| [`templates/`](templates/README.md) | Templates for a new skill and for notes | When it creates a skill or a note | start a new skill |
+| [`tools/`](tools/README.md) | `Install.ps1` and maintenance scripts | Never: you run them | [install](#installation), validate |
+| [`docs/`](docs/README.md) | [Decisions](docs/decisions.md) and proposal history | Never | understand why things are as they are |
 
-**Precedence:** explicit user request > chantier/parent-ticket decisions > software guidelines > common guidelines > core instructions.
-
-## Repository layout
-
-```
-VTE-AI-Skills/
-├─ instructions/        *.instructions.md, always loaded
-├─ guidelines/
-│  ├─ common/           cross-project rules (source control, encoding, notes, git branches, secrets…)
-│  ├─ method/           how to work: modes, chantier, estimates, Jira, tests, end of task
-│  ├─ tasks/            task families (investigation, development, review, architecture…)
-│  └─ software/<name>/  wssales, sbi, tpvblack, hal, wscustomer
-├─ skills/<skill-name>/ SKILL.md + scripts/ (+ references/, assets/)
-├─ templates/           skill and note templates
-├─ tools/               maintenance scripts
-├─ docs/                decisions, proposal history
-└─ Install.ps1          registers the repository in Copilot CLI (see Installation)
-```
+**Precedence when rules conflict:** explicit user request > chantier/parent-ticket decisions > software guidelines > common guidelines > core instructions.
 
 ## Installation
 
 Prerequisites: [PowerShell 7+](https://learn.microsoft.com/powershell/scripting/install/installing-powershell-on-windows) (`winget install Microsoft.PowerShell`); the script stops under Windows PowerShell 5.1. Also Git and Copilot CLI.
 
-Clone the repository into any folder (its path must not contain a comma), then run `tools/Install.ps1` from the root of the clone in a `pwsh` terminal:
+Clone the repository into any folder (its path must not contain a comma), then run `tools\Install.ps1` in a `pwsh` terminal:
 
 ```powershell
 git clone https://github.com/johannnovak-kuba/VTE-AI-Skills.git
@@ -44,7 +30,7 @@ cd VTE-AI-Skills/tools
 .\Install.ps1
 ```
 
-The script resolves every path from its own location and:
+The script resolves every path from its own location (works from any current folder) and:
 
 - registers `skills\` as a skill directory (`copilot skill add`, stored in `~/.copilot/settings.json` under `"skillDirectories"`);
 - adds `instructions\` to the user environment variable `COPILOT_CUSTOM_INSTRUCTIONS_DIRS`. The list is comma-separated, and entries that are already there are kept.
@@ -63,28 +49,6 @@ copilot instruction list    # *.instructions.md files must appear as [external]
 Update with `git pull`: no reinstall needed.
 
 > ⚠️ Do not install a skill with `copilot skill add <url>`: it downloads only the single `SKILL.md` file, so the skill loses its scripts and its links to `guidelines/`.
-
-## Naming convention (skills)
-
-Skills follow the open [Agent Skills specification](https://agentskills.io/specification).
-
-| Rule | Detail |
-|---|---|
-| Characters | Lowercase `a-z`, `0-9` and hyphens only. No underscore, no uppercase, no `--`, no leading or trailing hyphen |
-| Length | 64 characters maximum; aim for at most 3 words after the prefixes |
-| Folder | The `name` field in `SKILL.md` must equal the folder name |
-| Cross-project skill | `kuba-<skill>`, e.g. `kuba-code-edit`, `kuba-obsidian-note` |
-| Software skill | `kuba-<software>-<skill>`, e.g. `kuba-wssales-test-harness` |
-| Purpose, not request | A skill is named after its purpose, never after a ticket number or a one-off client request |
-
-## Writing a skill
-
-1. Copy [`templates/skill/SKILL.md`](templates/skill/SKILL.md) to `skills/<skill-name>/SKILL.md`.
-2. Write the `description`: **what** the skill does and **when** to use it, with the keywords a user would type. The agent picks skills from this text only.
-3. Keep `SKILL.md` short: steps and pointers. Put the reference text in `guidelines/` and link it with a relative path (`../../guidelines/...`).
-4. Put the scripts in `skills/<skill-name>/scripts/` and call them with paths relative to the skill folder.
-5. Add `disable-model-invocation: true` if the skill must only run on an explicit `/<skill-name>` (e.g. `kuba-chantier`).
-6. Never commit secrets, tokens, personal data or machine-specific config: provide a `*.example.json` instead.
 
 ## File conventions
 
