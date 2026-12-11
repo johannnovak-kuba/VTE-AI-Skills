@@ -112,14 +112,16 @@ The session starts in the mode saved in the user's preferences; the AI announces
 
 ## Post-validation
 
-Runs at the end of every B and C task; it is the whole of a D task.
+Runs at the end of every B and C task; it is the whole of a D task. The AI reviews and proposes a verdict; a human approves the check (D21). Details, commands, severities and report: [post-validation](post-validation.md).
 
 1. **Scope**: each Jira acceptance criterion or analysis item is marked met, missing or extra.
-2. **Duplicates and refactoring**: duplicated code, chances to share code.
-3. **Readability**: naming, dead code, overly clever code, comments that explain *why*.
-4. **Standards**: the software's coding style (`guidelines/software/<name>/`) and SonarQube rules (code smells).
-5. **Tests**: run them; report the results.
-6. **Report**: in the ticket note, plus a Jira comment draft and a status proposal.
+2. **Correctness**: error paths, edge cases, callers, contracts, data, concurrency, security.
+3. **Duplicates and refactoring**: duplicated code, chances to share code.
+4. **Readability**: naming, dead code, overly clever code, comments that explain *why*.
+5. **Standards**: the software's coding style (`guidelines/software/<name>/`) and SonarQube rules (code smells).
+6. **Tests**: build, run them, report the results; manual tests left.
+
+Then the report in the ticket note, a Jira comment draft and, after the human's approval, a status proposal.
 
 ## Connections
 

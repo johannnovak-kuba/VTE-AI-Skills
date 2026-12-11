@@ -12,12 +12,19 @@ description: Implement a KUBA Dev subtask or simple bug fix in small verified ba
 
 ## Steps
 
-1. Read [the development guideline](../../guidelines/method/development.md), [the post-validation section](../../guidelines/method/workflows.md#post-validation) and the software folder `guidelines/software/<name>/` if it exists.
+1. Read [the development guideline](../../guidelines/method/development.md), [the post-validation guideline](../../guidelines/method/post-validation.md) and the software folder `guidelines/software/<name>/` if it exists.
 2. Read the card with the `kuba-jira` skill. If the scope is not settled, use `kuba-analysis` and stop.
 3. Open the ticket note and write each step as you go.
 4. Prepare the workspace:
-   - Git: propose the branch and worktree path, wait for confirmation, create them from a fresh `origin/main`.
-   - SVN: check pending changes.
+   - Git: propose the branch (`feat/KUBA-xxxxx_TRI_Short-Desc`) and the worktree path (`<repo>.wt\KUBA-xxxxx`), and wait for confirmation. Then run exactly:
+     ```
+     git -C <repo> status --short
+     git -C <repo> fetch origin
+     git -C <repo> worktree add --no-track -b <branch> <path> origin/main
+     git -C <path> --no-pager branch -vv --list <branch>
+     ```
+     Report any unrelated pending changes in the user's working copy and never touch them. The last command must show no `[origin/main]` upstream.
+   - SVN: run `svn status` and report unrelated pending changes.
 5. Run the baseline: build and run the tests before any change.
 6. Implement batch by batch in checklist order, using the batch report. In step-by-step mode or work type C, stop after each batch.
 7. Build everything and run the whole test suite; compare with the baseline.

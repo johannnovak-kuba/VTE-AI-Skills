@@ -88,7 +88,7 @@ Keep build and test output short: only errors and totals. Use filtered output or
 
 ## Post-validation and hand-off
 
-1. Run [post-validation](workflows.md#post-validation) on the whole change.
+1. Run [post-validation](post-validation.md) on the whole change; fix your own findings within the scope, then check again.
 2. Update the ticket note: what was done, the files, the tests and their results, the manual tests left, open points.
 3. Hand over:
    - **Git, default**: the change stays uncommitted in the worktree, on its branch. The user reviews it (`git -C <path> diff`), commits and pushes from the worktree, then removes it with `git worktree remove <path>`.
