@@ -1,6 +1,6 @@
 # Workflows
 
-How a Jira card becomes work for the AI: card types, statuses, work types, normal and chantier modes, and the checks at the end. Skills (`kuba-jira`, `kuba-analysis`, `kuba-dev`, `kuba-dev-check`…) point here; decisions D1, D3, D5, D6, D16, D21–D23 in [decisions](../../docs/decisions.md).
+How a Jira card becomes work for the AI: card types, statuses, work types, normal and chantier modes, and the checks at the end. Jira access, card templates and drafts: [Jira guideline](../common/jira.md). Skills (`kuba-jira`, `kuba-analysis`, `kuba-dev`, `kuba-dev-check`…) point here; decisions D1, D3, D5, D6, D16, D21–D23 in [decisions](../../docs/decisions.md).
 
 ## Jira card types
 

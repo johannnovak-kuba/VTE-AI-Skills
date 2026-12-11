@@ -10,8 +10,8 @@ The single source of truth, readable by humans and by the AI. Skills and instruc
 
 | Folder | Content | Migrated from |
 |---|---|---|
-| `common/` | Source control, file encoding, Obsidian notes, Git branches, API documentation (Stoplight), secrets, abbreviations | Johann: `Session Start.md`, `File Encoding.md`, `Obsidian Notes.md`, `Git Branches.md`, `API Documentation.md`, `Abbreviations.md`; Eloi: secret rules |
-| `method/` | [workflows](method/workflows.md) (Jira types and statuses, work types, resolution flow, autonomy, post-validation); session modes, chantier (scoping, breakdown NRAD/I/NRFI/V, parent note), estimates, Jira cards, manual and API test scenarios, end of task | Eloi: `METHODE`, `CADRAGE`, `DECOUPAGE-JIRA`, `REGLES-GENERALES`, `MODELES`; Nico: `10 - Cadrage et JIRA` |
+| `common/` | [Jira](common/jira.md) (access, reading a card, card templates, drafts); source control, file encoding, Obsidian notes, Git branches, API documentation (Stoplight), secrets, abbreviations | Johann: `Session Start.md`, `File Encoding.md`, `Obsidian Notes.md`, `Git Branches.md`, `API Documentation.md`, `Abbreviations.md`; Eloi: `DECOUPAGE-JIRA`, secret rules; Nico: `10 - Cadrage et JIRA` |
+| `method/` | [workflows](method/workflows.md) (Jira types and statuses, work types, resolution flow, autonomy, post-validation); session modes, chantier (scoping, parent note), estimates, manual and API test scenarios, end of task | Eloi: `METHODE`, `CADRAGE`, `REGLES-GENERALES`, `MODELES` |
 | `tasks/` | Task families: investigation, development, API and data, frontend, review and delivery, architecture | Nico: folders `20` to `90` |
 | `software/wssales/` | Build, coding style, tests, harness, dump analysis, error codes, KubaCache, TestAuto | Johann: `WSSales\*.md` |
 | `software/sbi/` | Database overview, card and profile schema | Johann: `SBI\*.md` |

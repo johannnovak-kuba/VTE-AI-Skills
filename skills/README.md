@@ -24,22 +24,25 @@ Skills follow the open [Agent Skills specification](https://agentskills.io/speci
 5. Add `disable-model-invocation: true` if the skill must only run on an explicit `/<skill-name>` (e.g. `kuba-chantier`).
 6. Never commit secrets, tokens, personal data or machine-specific config: provide a `*.example.json` instead.
 
-## Planned skills
+## Skills
 
-| Skill | Purpose | Invocation | Phase |
-|---|---|---|---|
-| `kuba-code-edit` | Encoding-safe edits of C++/C# files (`Edit-CodeFile.ps1`, `check_file_encoding.ps1`) | Auto | 3 |
-| `kuba-obsidian-note` | Ticket note format (overview + journal) and writer script | Auto | 3 |
-| `kuba-git-branch` | Branch naming and creation from the trunk | Auto | 3 |
-| `kuba-api-docs` | Stoplight / KUBA-Docs contracts | Auto | 3 |
-| `kuba-estimate` | Short range or detailed per-item table | Auto + manual | 3 |
-| `kuba-ticket-write` | Feature/bug cards, subtask description, checklist | Auto + manual | 3 |
-| `kuba-end-of-task` | Pending diff, suggested commit message, memory and guideline updates | Auto | 3 |
-| `kuba-wssales-*` | Build, tests, test harness, dump analysis, TestAuto reports | Auto | 4 |
-| `kuba-sbi-*`, `kuba-tpvblack-*`, `kuba-hal-*`, `kuba-wscustomer-*` | Software knowledge | Auto | 4 |
-| `kuba-chantier` | Scoping of a large piece of work into a parent note and subtasks | Manual only | 5 |
-| `kuba-subtask` | Start a subtask from its parent note | Auto + manual | 5 |
-| `kuba-api-scenario` | PowerShell API scenarios with OAuth and reports | Auto + manual | 5 |
-| `kuba-investigation`, `kuba-development`, `kuba-api-data`, `kuba-frontend`, `kuba-review`, `kuba-delivery`, `kuba-architecture` | Task families from Nico's prompts | Auto + manual | 5 |
+| Skill | Purpose | Invocation | Phase | Status |
+|---|---|---|---|---|
+| [`kuba-jira`](kuba-jira/SKILL.md) | Read Jira cards (read-only MCP); draft cards, subtask descriptions (NRAD/I/NRFI/V), comments and status proposals | Auto + manual | 3 | done |
+| `kuba-analysis` | Work type A: existing vs expected, options, estimate, stop | Auto + manual | 3 | planned |
+| `kuba-dev` | Work types B/C: worktree, batches, post-validation, hand-off | Auto + manual | 3 | planned |
+| `kuba-dev-check` | Work type D: post-validation of someone else's change | Auto + manual | 3 | planned |
+| `kuba-code-edit` | Encoding-safe edits of C++/C# files (`Edit-CodeFile.ps1`, `check_file_encoding.ps1`) | Auto | 3 | planned |
+| `kuba-obsidian-note` | Ticket note format (overview + journal) and writer script | Auto | 3 | planned |
+| `kuba-git-branch` | Branch naming and creation from the trunk | Auto | 3 | planned |
+| `kuba-api-docs` | Stoplight / KUBA-Docs contracts | Auto | 3 | planned |
+| `kuba-estimate` | Short range or detailed per-item table | Auto + manual | 3 | planned |
+| `kuba-end-of-task` | Pending diff, suggested commit message, memory and guideline updates | Auto | 3 | planned |
+| `kuba-wssales-*` | Build, tests, test harness, dump analysis, TestAuto reports | Auto | 4 | planned |
+| `kuba-sbi-*`, `kuba-tpvblack-*`, `kuba-hal-*`, `kuba-wscustomer-*` | Software knowledge | Auto | 4 | planned |
+| `kuba-chantier` | Scoping of a large piece of work into a parent note and subtasks | Manual only | 5 | planned |
+| `kuba-subtask` | Start a subtask from its parent note | Auto + manual | 5 | planned |
+| `kuba-api-scenario` | PowerShell API scenarios with OAuth and reports (work type F) | Auto + manual | 5 | planned |
+| `kuba-investigation`, `kuba-api-data`, `kuba-frontend`, `kuba-review`, `kuba-delivery`, `kuba-architecture` | Task families from Nico's prompts (work type E: `kuba-investigation`) | Auto + manual | 5 | planned |
 
-Names are provisional until each skill is written.
+Names of planned skills are provisional until each skill is written.

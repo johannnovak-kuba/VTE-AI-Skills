@@ -29,6 +29,7 @@ Team decisions for this repository. Add new ones at the bottom with the next num
 | D21 | Jira statuses and who moves them: see [workflows](../guidelines/method/workflows.md#jira-statuses). Every status change needs the user's approval; leaving a *CHECK* status (including to **ANALYSIS DONE**) requires a human-approved check; **RELEASE** is set by a human only | 2026-12-10 | Johann |
 | D22 | Jira access is **mandatory**, through the official Atlassian MCP server (`https://mcp.atlassian.com/v2/mcp`, OAuth per user), **read-only** for now: tools allowlist `atlassianUserInfo,getAccessibleAtlassianResources,discover,executeRead,getJiraIssue` (no `executeWrite`/`executeDestructive`), added by `tools\Install.ps1`; each user signs in once with `/mcp auth atlassian`. Fallback: REST API with a personal token in Windows Credential Manager | 2026-12-10 | Johann, verified |
 | D23 | Work types (analysis, full-AI dev, AI-assisted dev, AI-assisted DevCheck, bug investigation, API scenarios), the chantier split by Jira type, one worktree per subtask, and a mandatory post-validation are defined in [workflows](../guidelines/method/workflows.md) | 2026-12-10 | Johann, colleague |
+| D24 | One `kuba-jira` skill covers reading cards **and** drafting Jira text (cards, subtask descriptions, comments, status proposals); the planned `kuba-ticket-write` is merged into it. Reference text: [Jira guideline](../guidelines/common/jira.md). Verified: a write operation sent through `executeRead` does not run | 2026-12-11 | Johann |
 
 ## Clarifications
 
