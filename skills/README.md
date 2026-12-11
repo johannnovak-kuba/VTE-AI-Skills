@@ -30,7 +30,7 @@ Skills follow the open [Agent Skills specification](https://agentskills.io/speci
 |---|---|---|---|---|
 | [`kuba-jira`](kuba-jira/SKILL.md) | Read Jira cards (read-only MCP); draft cards, subtask descriptions (NRAD/I/NRFI/V), comments and status proposals | Auto + manual | 3 | done |
 | [`kuba-analysis`](kuba-analysis/SKILL.md) | Work type A: existing vs expected, impacts, options, tests, questions, estimate, stop | Auto + manual | 3 | done |
-| `kuba-dev` | Work types B/C: worktree, batches, post-validation, hand-off | Auto + manual | 3 | planned |
+| [`kuba-dev`](kuba-dev/SKILL.md) | Work types B/C: worktree, baseline, batches, post-validation, hand-off | Auto + manual | 3 | done |
 | `kuba-dev-check` | Work type D: post-validation of someone else's change | Auto + manual | 3 | planned |
 | `kuba-code-edit` | Encoding-safe edits of C++/C# files (`Edit-CodeFile.ps1`, `check_file_encoding.ps1`) | Auto | 3 | planned |
 | `kuba-obsidian-note` | Ticket note format (overview + journal) and writer script | Auto | 3 | planned |

@@ -72,11 +72,7 @@ Read the card and the code, compare existing vs expected, propose the simple opt
 
 ### B/C. Development
 
-1. Create a branch and a worktree from a fresh `origin/main` (see Git Branches guideline).
-2. Plan batches of at most 6 files and 1,000 diff lines (D6).
-3. Implement and test each batch. In step-by-step mode, stop after each batch.
-4. Run [post-validation](#post-validation).
-5. Hand off: note, Jira comment draft, DEV CHECK proposal. Commits only if opted in (D16), never pushed.
+Check the scope is settled. Create a branch and worktree from a fresh `origin/main` (Git), or check pending changes (SVN). Run a baseline build and tests, then implement in batches of at most 6 files and 1,000 diff lines (D6), in NRAD, I, NRFI order; stop after each batch in step-by-step mode. Then run [post-validation](#post-validation) and hand off: note, Jira comment draft, DEV CHECK proposal. Commits only if opted in (D16), never pushed. Details: [development](development.md).
 
 ### E. Bug investigation
 
