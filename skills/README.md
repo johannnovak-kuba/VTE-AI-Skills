@@ -20,7 +20,7 @@ Skills follow the open [Agent Skills specification](https://agentskills.io/speci
 1. Copy [`templates/skill/SKILL.template.md`](../templates/skill/SKILL.template.md) to `skills/<skill-name>/SKILL.md` (the template is not named `SKILL.md`, so Copilot does not load it as a skill).
 2. Write the `description`: **what** the skill does and **when** to use it, with the keywords a user would type. The agent picks skills from this text only.
 3. Keep `SKILL.md` short: steps and pointers. Put the reference text in `guidelines/` and link it with a relative path (`../../guidelines/...`).
-4. Put the scripts in `skills/<skill-name>/scripts/` and call them with paths relative to the skill folder.
+4. Put the scripts in `skills/<skill-name>/scripts/` and call them with paths relative to the skill folder. To use another skill's script, tell the agent to load that skill first and to call the script from that skill's folder (never a `..\<other-skill>` path): Copilot runs a skill's script without a permission prompt only once that skill is loaded.
 5. Add `disable-model-invocation: true` if the skill must only run on an explicit `/<skill-name>` (e.g. `kuba-chantier`).
 6. Never commit secrets, tokens, personal data or machine-specific config: provide a `*.example.json` instead.
 
@@ -34,9 +34,9 @@ Skills follow the open [Agent Skills specification](https://agentskills.io/speci
 | [`kuba-dev-check`](kuba-dev-check/SKILL.md) | Work type D: read-only post-validation of someone else's change, findings by severity, proposed verdict | Auto + manual | 3 | done |
 | `kuba-code-edit` | Encoding-safe edits of C++/C# files (`Edit-CodeFile.ps1`, `check_file_encoding.ps1`) | Auto | 3 | planned |
 | [`kuba-obsidian-note`](kuba-obsidian-note/SKILL.md) | Ticket note: find or create, Overview and Journal, `Write-Note.ps1` writer script, resume | Auto | 3 | done |
-| `kuba-git-branch` | Branch name and creation from a fresh `origin/main`, without upstream: a worktree when the AI codes, exact commands for the user to run when the user codes | Auto | 3 | planned |
+| [`kuba-git-branch`](kuba-git-branch/SKILL.md) | Branch name and creation from a fresh `origin/main`, without upstream: a worktree when the AI codes, exact commands for the user to run when the user codes | Auto | 3 | done |
 | `kuba-api-docs` | Stoplight / KUBA-Docs contracts | Auto | 3 | planned |
-| `kuba-end-of-task` | Read-only wrap-up of pending changes (AI worktree or user working copy): light post-validation, commit message, note, memory and guideline suggestions; reused by `kuba-dev` step 9 | Auto | 3 | planned |
+| [`kuba-end-of-task`](kuba-end-of-task/SKILL.md) | Read-only wrap-up of pending changes (AI worktree or user working copy): light post-validation, commit message, note, memory and guideline suggestions; reused by `kuba-dev` step 9 | Auto | 3 | done |
 | `kuba-wssales-*` | Build, tests, test harness, dump analysis, TestAuto reports | Auto | 4 | planned |
 | `kuba-sbi-*`, `kuba-tpvblack-*`, `kuba-hal-*`, `kuba-wscustomer-*` | Software knowledge | Auto | 4 | planned |
 | `kuba-chantier` | Scoping of a large piece of work into a parent note and subtasks, with a detailed estimate table ([estimates](../guidelines/method/estimates.md#detailed-table)) | Manual only | 5 | planned |

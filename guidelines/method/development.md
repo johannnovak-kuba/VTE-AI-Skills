@@ -35,6 +35,8 @@ If none applies, run a light analysis ([analysis](analysis.md), Dev subtask focu
 
 4. Check `git -C <repo> status --short` and report unrelated pending changes in the user's working copy; never touch them.
 
+Work type C in the human's own working copy: the human creates the branch with the commands the AI gives (`git switch --no-track -c <branch> origin/main`); the AI never switches there. Skill `kuba-git-branch`.
+
 ### SVN
 
 No worktree. Check `svn status` first and report unrelated pending changes.
@@ -96,7 +98,7 @@ Keep build and test output short: only errors and totals. Use filtered output or
    - **Into the user's working copy**: only on request, as a patch (below).
    - **SVN**: pending changes; the user reviews them with `svn diff` and commits.
 4. Draft the Jira comment (changes, tests, manual tests left) with `kuba-jira`. Propose DEV CHECK only when post-validation passes; leaving DEV CHECK needs a human-approved check (D21).
-5. End of task: pending changes, suggested commit message (`[KUBA-xxxxx] <code> : <message>`, one per checklist item), suggested memory and guideline updates, reusable scripts to keep or not. Then **stop**.
+5. End of task (skill `kuba-end-of-task`): pending changes, suggested commit message (`[KUBA-xxxxx] <code> : <message>`, one per checklist item, `<code>` being the item: `NRAD`, `I.1`, `NRFI.1`…), suggested memory and guideline updates, reusable scripts to keep or not. Then **stop**.
 
 ### Applying a patch to the user's working copy
 

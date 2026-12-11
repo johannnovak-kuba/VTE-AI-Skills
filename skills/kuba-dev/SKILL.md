@@ -24,12 +24,13 @@ description: Implement a KUBA Dev subtask or simple bug fix in small verified ba
      git -C <path> --no-pager branch -vv --list <branch>
      ```
      Report any unrelated pending changes in the user's working copy and never touch them. The last command must show no `[origin/main]` upstream.
+   - Git, work type C with the user coding in their own working copy: use the `kuba-git-branch` skill, which gives the user the commands to run.
    - SVN: run `svn status` and report unrelated pending changes.
 5. Run the baseline: build and run the tests before any change.
 6. Implement batch by batch in checklist order, using the batch report. In step-by-step mode or work type C, stop after each batch.
 7. Build everything and run the whole test suite; compare with the baseline.
 8. Run post-validation, list the manual tests (V), update the note.
-9. Hand over: how to review the change, the Jira comment draft, the DEV CHECK proposal, the suggested commit messages, memory and guideline suggestions. **Stop**.
+9. Hand over with the `kuba-end-of-task` skill, passing it the post-validation report of step 8: change summary, how to review, suggested commits, Jira comment draft, DEV CHECK proposal, memory and guideline suggestions. **Stop**.
 
 ## Rules
 
