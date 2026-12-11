@@ -36,11 +36,10 @@ Skills follow the open [Agent Skills specification](https://agentskills.io/speci
 | `kuba-obsidian-note` | Ticket note format (overview + journal) and writer script | Auto | 3 | planned |
 | `kuba-git-branch` | Branch naming and creation from the trunk | Auto | 3 | planned |
 | `kuba-api-docs` | Stoplight / KUBA-Docs contracts | Auto | 3 | planned |
-| `kuba-estimate` | Estimate on its own request ([estimates guideline](../guidelines/method/estimates.md); `kuba-analysis` already uses it) | Auto + manual | 3 | planned (may be dropped) |
 | `kuba-end-of-task` | Pending diff, suggested commit message, memory and guideline updates | Auto | 3 | planned |
 | `kuba-wssales-*` | Build, tests, test harness, dump analysis, TestAuto reports | Auto | 4 | planned |
 | `kuba-sbi-*`, `kuba-tpvblack-*`, `kuba-hal-*`, `kuba-wscustomer-*` | Software knowledge | Auto | 4 | planned |
-| `kuba-chantier` | Scoping of a large piece of work into a parent note and subtasks | Manual only | 5 | planned |
+| `kuba-chantier` | Scoping of a large piece of work into a parent note and subtasks, with a detailed estimate table ([estimates](../guidelines/method/estimates.md#detailed-table)) | Manual only | 5 | planned |
 | `kuba-subtask` | Start a subtask from its parent note | Auto + manual | 5 | planned |
 | `kuba-api-scenario` | PowerShell API scenarios with OAuth and reports (work type F) | Auto + manual | 5 | planned |
 | `kuba-investigation`, `kuba-api-data`, `kuba-frontend`, `kuba-review`, `kuba-delivery`, `kuba-architecture` | Task families from Nico's prompts (work type E: `kuba-investigation`) | Auto + manual | 5 | planned |

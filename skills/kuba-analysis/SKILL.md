@@ -9,6 +9,7 @@ description: Analyse a KUBA Jira card or request before development without chan
 
 - An **Analysis** card, or a US, TS, Bug or Dev subtask that has not been analysed yet.
 - The user asks to analyse, assess the impact of, compare solutions for, or estimate a change.
+- The user asks **only for an estimate**: do steps 1 to 3, read only what the estimate needs, give it with the guideline format and its assumptions, then stop. Offer the full analysis if the scope is unclear.
 
 ## Steps
 

@@ -31,6 +31,7 @@ Team decisions for this repository. Add new ones at the bottom with the next num
 | D23 | Work types (analysis, full-AI dev, AI-assisted dev, AI-assisted DevCheck, bug investigation, API scenarios), the chantier split by Jira type, one worktree per subtask, and a mandatory post-validation are defined in [workflows](../guidelines/method/workflows.md) | 2026-12-10 | Johann, colleague |
 | D24 | One `kuba-jira` skill covers reading cards **and** drafting Jira text (cards, subtask descriptions, comments, status proposals); the planned `kuba-ticket-write` is merged into it. Reference text: [Jira guideline](../guidelines/common/jira.md). Verified: a write operation sent through `executeRead` does not run | 2026-12-11 | Johann |
 | D25 | `Install.ps1` registers the **repository root** as the skill directory, not `skills/`: Copilot only lets a skill read files inside a registered skill directory without asking (a trusted folder is not enough), and skills link to `guidelines/`. The skill template is named `SKILL.template.md` so the recursive scan does not load it | 2026-12-11 | verified |
+| D26 | No `kuba-estimate` skill: estimates follow the [estimates guideline](../guidelines/method/estimates.md). `kuba-analysis` covers a request for an estimate only (it reads only what the estimate needs, then stops), and `kuba-chantier` will produce the detailed table. One skill per trigger avoids two skills matching "estimate" | 2026-12-11 | Johann |
 
 ## Clarifications
 
