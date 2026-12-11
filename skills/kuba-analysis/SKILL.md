@@ -15,7 +15,7 @@ description: Analyse a KUBA Jira card or request before development without chan
 
 1. Read [the analysis guideline](../../guidelines/method/analysis.md) and [the estimates guideline](../../guidelines/method/estimates.md).
 2. Read the card and its context with the `kuba-jira` skill (Atlassian `cloudId`: `transport-solutions`). Propose ANALYSIS IN PROGRESS for an Analysis card in ANALYSIS TO DO.
-3. Create or open the ticket note; write each finding as you go.
+3. Create or open the ticket note with the `kuba-obsidian-note` skill; write each finding as you go.
 4. Follow the guideline steps for the card type: need, existing code, existing vs expected, impacts, options, tests, questions, estimate, split for a parent card.
 5. If the D5 thresholds are reached (≥ 3 subtasks, ≥ 2 repos or components, > ~2 person-days), say so and propose chantier mode.
 6. Present the analysis using the output template, then the Jira drafts and status proposal ([workflows](../../guidelines/method/workflows.md#jira-statuses)).

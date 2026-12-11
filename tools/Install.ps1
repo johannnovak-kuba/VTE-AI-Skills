@@ -40,7 +40,8 @@
     Your 3-letter developer trigram, used in branch names. Asked if omitted.
 
 .PARAMETER NotesDir
-    Folder for ticket notes (your Obsidian vault, for example). Asked if omitted;
+    Folder for the AI ticket notes (for example the IA folder of your Obsidian vault).
+    Asked if omitted;
     default: %USERPROFILE%\.vte-ai-skills\notes.
 
 .PARAMETER JiraSignIn
@@ -56,7 +57,7 @@
     Installs, asking for the preferences that are not set yet.
 
 .EXAMPLE
-    .\tools\Install.ps1 -Language French -Autonomy step-by-step -WorktreeCommits no -Trigram ABC -NotesDir D:\Vault -JiraSignIn no
+    .\tools\Install.ps1 -Language French -Autonomy step-by-step -WorktreeCommits no -Trigram ABC -NotesDir D:\Vault\IA -JiraSignIn no
     Installs without asking.
 
 .EXAMPLE
@@ -166,7 +167,7 @@ function Read-Trigram([string]$Default) {
 }
 
 function Read-NotesDir([string]$Default) {
-    $answer = (Read-Host "Notes folder, e.g. your Obsidian vault (Enter = $Default)").Trim().Trim('"')
+    $answer = (Read-Host "Notes folder for AI ticket notes, e.g. <vault>\IA (Enter = $Default)").Trim().Trim('"')
     if (-not $answer) { return $Default }
     return Get-NormalizedPath $answer
 }
@@ -189,7 +190,7 @@ function Get-PreferencesContent([System.Collections.IDictionary]$Prefs) {
         '- **Autonomy default**: `step-by-step` (plan, then ask before each step) or `autonomous`. Announce it at session start without waiting for an answer.'
         '- **Worktree commits**: `yes` allows commits only in a dedicated worktree, never pushing; `no` means never commit.'
         '- **Trigram**: used in branch names.'
-        '- **Notes folder**: where ticket notes are written.'
+        '- **Notes folder**: where the AI ticket notes are written (`guidelines/common/notes.md`).'
         '- To change a default, propose the exact edit of this file and apply it only after the user approves it.'
     ) -join "`n"
 }

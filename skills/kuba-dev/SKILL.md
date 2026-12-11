@@ -14,7 +14,7 @@ description: Implement a KUBA Dev subtask or simple bug fix in small verified ba
 
 1. Read [the development guideline](../../guidelines/method/development.md), [the post-validation guideline](../../guidelines/method/post-validation.md) and the software folder `guidelines/software/<name>/` if it exists.
 2. Read the card with the `kuba-jira` skill. If the scope is not settled, use `kuba-analysis` and stop.
-3. Open the ticket note and write each step as you go.
+3. Open the ticket note with the `kuba-obsidian-note` skill and write each step as you go.
 4. Prepare the workspace:
    - Git: propose the branch (`feat/KUBA-xxxxx_TRI_Short-Desc`) and the worktree path (`<repo>.wt\KUBA-xxxxx`), and wait for confirmation. Then run exactly:
      ```

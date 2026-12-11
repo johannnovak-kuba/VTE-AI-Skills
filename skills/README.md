@@ -33,10 +33,10 @@ Skills follow the open [Agent Skills specification](https://agentskills.io/speci
 | [`kuba-dev`](kuba-dev/SKILL.md) | Work types B/C: worktree, baseline, batches, post-validation, hand-off | Auto + manual | 3 | done |
 | [`kuba-dev-check`](kuba-dev-check/SKILL.md) | Work type D: read-only post-validation of someone else's change, findings by severity, proposed verdict | Auto + manual | 3 | done |
 | `kuba-code-edit` | Encoding-safe edits of C++/C# files (`Edit-CodeFile.ps1`, `check_file_encoding.ps1`) | Auto | 3 | planned |
-| `kuba-obsidian-note` | Ticket note format (overview + journal) and writer script | Auto | 3 | planned |
-| `kuba-git-branch` | Branch naming and creation from the trunk | Auto | 3 | planned |
+| [`kuba-obsidian-note`](kuba-obsidian-note/SKILL.md) | Ticket note: find or create, Overview and Journal, `Write-Note.ps1` writer script, resume | Auto | 3 | done |
+| `kuba-git-branch` | Branch name and creation from a fresh `origin/main`, without upstream: a worktree when the AI codes, exact commands for the user to run when the user codes | Auto | 3 | planned |
 | `kuba-api-docs` | Stoplight / KUBA-Docs contracts | Auto | 3 | planned |
-| `kuba-end-of-task` | Pending diff, suggested commit message, memory and guideline updates | Auto | 3 | planned |
+| `kuba-end-of-task` | Read-only wrap-up of pending changes (AI worktree or user working copy): light post-validation, commit message, note, memory and guideline suggestions; reused by `kuba-dev` step 9 | Auto | 3 | planned |
 | `kuba-wssales-*` | Build, tests, test harness, dump analysis, TestAuto reports | Auto | 4 | planned |
 | `kuba-sbi-*`, `kuba-tpvblack-*`, `kuba-hal-*`, `kuba-wscustomer-*` | Software knowledge | Auto | 4 | planned |
 | `kuba-chantier` | Scoping of a large piece of work into a parent note and subtasks, with a detailed estimate table ([estimates](../guidelines/method/estimates.md#detailed-table)) | Manual only | 5 | planned |

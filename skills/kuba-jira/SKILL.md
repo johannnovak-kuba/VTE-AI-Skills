@@ -19,7 +19,7 @@ description: Read KUBA Jira cards (KUBA-xxxxx) through the read-only Atlassian M
    - Search: `executeRead` with `name: "searchJiraIssuesUsingJql"`, `inputs: { jql, fields: ["summary","status","issuetype"], maxResults }`.
    - Anything else: `discover` first, then `executeRead` with the exact operation name it returns.
 3. Put the key first in the session description.
-4. Summarise: type, status, what is required, what is missing, whether it is ready to develop. Add a line to the ticket note.
+4. Summarise: type, status, what is required, what is missing, whether it is ready to develop. Write it in the ticket note with the `kuba-obsidian-note` skill.
 5. Produce the requested draft from the guideline templates (card, subtask description, split, comment, status proposal).
 6. Present all proposed Jira changes together and stop. The user applies them.
 

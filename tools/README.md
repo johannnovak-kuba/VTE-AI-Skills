@@ -42,9 +42,9 @@ Stored in `%USERPROFILE%\.vte-ai-skills\preferences.instructions.md`, outside th
 | Autonomy default | `step-by-step`, `autonomous` (announced at session start) | `step-by-step` |
 | Worktree commits | `no`, `yes` (commits only in a dedicated worktree, never pushes) | `no` |
 | Trigram | 3 letters, used in branch names | — |
-| Notes folder | your vault, for example | `%USERPROFILE%\.vte-ai-skills\notes` |
+| Notes folder | where the AI writes its [ticket notes](../guidelines/common/notes.md), for example `<vault>\IA` | `%USERPROFILE%\.vte-ai-skills\notes` |
 
-No questions: `.\Install.ps1 -Language French -Autonomy step-by-step -WorktreeCommits no -Trigram ABC -NotesDir D:\Vault -JiraSignIn no`.
+No questions: `.\Install.ps1 -Language French -Autonomy step-by-step -WorktreeCommits no -Trigram ABC -NotesDir D:\Vault\IA -JiraSignIn no`.
 
 To sign in to Jira later (or again after the token expires): `copilot -i "/mcp auth atlassian"`, then `/exit`.
 

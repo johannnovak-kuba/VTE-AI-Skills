@@ -22,7 +22,7 @@ These rules override `00-core.instructions.md`. A request in the conversation ca
 - **Never push.** Never commit in the user's working copy. Never run `svn commit` or any `svn` command that writes to a URL.
 - In the user's working copy, never change history or branch: no `commit`, `checkout`/`switch`, `reset`, `stash`, `merge`, `rebase`, `cherry-pick`.
 - Commits are allowed only if *Worktree commits* is `yes`, and only in a dedicated worktree you created from a fresh `origin/main`. Message: `[KUBA-xxxxx] <code> : <message>`. Otherwise, a plan never contains a commit step for you.
-- Branch names: `feat/KUBA-xxxxx_<Trigram>_Short-Desc`, created from a freshly fetched `origin/main` with `git switch --no-track -c`.
+- Branch names: `feat/KUBA-xxxxx_<Trigram>_Short-Desc`, always created from a freshly fetched `origin/main` and without upstream (`--no-track`). You create a branch only with its worktree: `git worktree add --no-track -b <branch> <repo>.wt\KUBA-xxxxx origin/main` (see `kuba-dev`).
 
 ## Jira
 
@@ -41,7 +41,8 @@ These rules override `00-core.instructions.md`. A request in the conversation ca
 
 ## Notes
 
-- Write the ticket note in *Notes folder* **during** the task, after each step or finding, never only at the end. Two sections: **Overview** (oldest step first) and **Journal** (newest first).
+- Write the AI ticket note in *Notes folder* **during** the task, after each step or finding, never only at the end. Two sections: **Overview** (oldest step first) and **Journal** (newest first). Format and writer script: `guidelines/common/notes.md` (skill `kuba-obsidian-note`).
+- Never edit a note the user wrote; write only AI notes (`-IA` in the name).
 
 ## End of task
 

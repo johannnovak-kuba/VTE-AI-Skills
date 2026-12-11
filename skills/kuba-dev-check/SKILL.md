@@ -15,7 +15,7 @@ description: Read-only DevCheck (post-validation) of someone else's change on a 
 
 1. Read [the post-validation guideline](../../guidelines/method/post-validation.md) first: it holds the commands, the checks, the severities and the report template. Then read the software folder `guidelines/software/<name>/` if it exists.
 2. Read the card, its acceptance criteria, its NRAD/I/NRFI/V checklist and the analysis with the `kuba-jira` skill.
-3. Open the ticket note; write the DevCheck as you go.
+3. Open the ticket note with the `kuba-obsidian-note` skill; write the DevCheck as you go.
 4. Read the change with exactly these read-only commands, in this order. Don't explore first. The author's branch usually exists only on `origin`.
    - Git branch:
      ```
