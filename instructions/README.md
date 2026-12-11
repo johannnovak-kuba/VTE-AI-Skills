@@ -2,6 +2,8 @@
 
 Every `*.instructions.md` file in this folder and its subfolders is loaded in **every** Copilot session, through the `COPILOT_CUSTOM_INSTRUCTIONS_DIRS` environment variable (see the root README). Other files, such as this README, are ignored.
 
+The same variable also loads each user's `%USERPROFILE%\.vte-ai-skills\preferences.instructions.md` (language, autonomy default, worktree commits, trigram, notes folder), written by `tools/Install.ps1`. Rules here refer to these preferences by name instead of hard-coding them.
+
 Keep these files **short**: they cost context in every session. Put details in `guidelines/` and let skills load them on demand.
 
 ## Planned files (phase 2)

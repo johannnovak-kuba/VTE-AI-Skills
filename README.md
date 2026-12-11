@@ -33,9 +33,22 @@ cd VTE-AI-Skills/tools
 The script resolves every path from its own location (works from any current folder) and:
 
 - registers `skills\` as a skill directory (`copilot skill add`, stored in `~/.copilot/settings.json` under `"skillDirectories"`);
-- adds `instructions\` to the user environment variable `COPILOT_CUSTOM_INSTRUCTIONS_DIRS`. The list is comma-separated, and entries that are already there are kept.
+- asks for your **preferences** and writes them to `%USERPROFILE%\.vte-ai-skills\preferences.instructions.md` (hidden folder, outside the repository):
 
-You can run it again safely. `.\Install.ps1 -Uninstall` removes both registrations.
+  | Preference | Values | Default |
+  |---|---|---|
+  | Language | `English`, `French` (you can always write in either) | `English` |
+  | Autonomy default | `step-by-step`, `autonomous` (announced at session start) | `step-by-step` |
+  | Worktree commits | `no`, `yes` (commits only in a dedicated worktree, never push) | `no` |
+  | Trigram | 3 letters, used in branch names | — |
+  | Notes folder | your vault, for example | `%USERPROFILE%\.vte-ai-skills\notes` |
+
+- adds `instructions\` and the preferences folder to the user environment variable `COPILOT_CUSTOM_INSTRUCTIONS_DIRS`. The list is comma-separated, and entries that are already there are kept;
+- adds the Atlassian MCP server `atlassian` for Jira, limited to **read-only** tools (it warns if an existing `atlassian` server exposes write tools).
+
+To skip the questions, pass the values: `.\Install.ps1 -Language French -Autonomy step-by-step -WorktreeCommits no -Trigram ABC -NotesDir D:\Vault`. Run it again to change them (it shows the current values and asks).
+
+You can run it again safely. `.\Install.ps1 -Uninstall` removes the skill and instruction registrations and keeps your preferences and the Jira server; add `-RemovePreferences` to delete the preferences file too (notes are never deleted).
 
 If scripts are blocked by the execution policy, run `pwsh -ExecutionPolicy Bypass -File .\Install.ps1`.
 
@@ -45,6 +58,8 @@ Restart your terminal and Copilot CLI, then check:
 copilot skill list          # kuba-* skills must appear
 copilot instruction list    # *.instructions.md files must appear as [external]
 ```
+
+First time only, sign in to Jira: start `copilot`, run `/mcp auth atlassian` and log in with your KUBA Atlassian account.
 
 Update with `git pull`: no reinstall needed.
 
