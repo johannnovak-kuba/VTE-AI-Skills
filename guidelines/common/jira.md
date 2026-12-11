@@ -1,6 +1,6 @@
 # Jira
 
-How the AI reads KUBA Jira cards and drafts what goes back into Jira. Card types, statuses and who moves them: [workflows](../method/workflows.md). Decisions D6, D21, D22 in [decisions](../../docs/decisions.md). Sources: Nico's *Cadrage et JIRA* prompts, Eloi's `DECOUPAGE-JIRA.md`.
+How the AI reads KUBA Jira cards and drafts what goes back into Jira. Card types, statuses and who moves them: [workflows](../method/workflows.md). Decisions D6, D21, D22 in [decisions](../../docs/decisions.md). Sources: NDZ's *Cadrage et JIRA* prompts, ELE's `DECOUPAGE-JIRA.md`.
 
 ## Access
 

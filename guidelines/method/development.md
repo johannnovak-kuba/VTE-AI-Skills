@@ -1,6 +1,6 @@
 # Development
 
-Work types B (full-AI dev) and C (AI-assisted dev) in [workflows](workflows.md#work-types): implement a Dev subtask or a simple bug fix in small verified batches, run post-validation, then hand over to a human. Sources: Eloi's `REGLES-GENERALES.md` (cycle, batches, tests, porting); Nico's *Implémenter une fonctionnalité*, *Corriger un bug*, *Refactorer sans changer le comportement*, *Renforcer les tests* prompts; Johann's `Git Branches.md` and `Session Start.md`. Decisions D6, D16, D21, D27 in [decisions](../../docs/decisions.md).
+Work types B (full-AI dev) and C (AI-assisted dev) in [workflows](workflows.md#work-types): implement a Dev subtask or a simple bug fix in small verified batches, run post-validation, then hand over to a human. Sources: ELE's `REGLES-GENERALES.md` (cycle, batches, tests, porting); NDZ's *Implémenter une fonctionnalité*, *Corriger un bug*, *Refactorer sans changer le comportement*, *Renforcer les tests* prompts; JNO's `Git Branches.md` and `Session Start.md`. Decisions D6, D16, D21, D27 in [decisions](../../docs/decisions.md).
 
 ## Before coding
 

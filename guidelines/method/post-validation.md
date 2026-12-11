@@ -1,6 +1,6 @@
 # Post-validation
 
-The checks at the end of every development (work types B and C, [development](development.md)) and the whole of an AI-assisted DevCheck (work type D) in [workflows](workflows.md#work-types). The AI reviews and reports; a **human** approves the check (D21). Sources: Nico's *Réaliser une revue de code* prompt and master prompt (review section); post-validation agreed with a colleague (D23). Decisions D16, D21, D28 in [decisions](../../docs/decisions.md).
+The checks at the end of every development (work types B and C, [development](development.md)) and the whole of an AI-assisted DevCheck (work type D) in [workflows](workflows.md#work-types). The AI reviews and reports; a **human** approves the check (D21). Sources: NDZ's *Réaliser une revue de code* prompt and master prompt (review section); post-validation agreed with ELE (D23). Decisions D16, D21, D28 in [decisions](../../docs/decisions.md).
 
 ## Rules
 

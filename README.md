@@ -2,7 +2,7 @@
 
 Shared AI knowledge for KUBA software development (VTE team): always-on instructions, reference guidelines and Copilot skills.
 
-It merges three earlier sources: Eloi's `METHODE-GENERIQUE` (multi-session "chantier" method), Nico's `IA` (master prompt and task prompts) and Johann's `IA Guidelines` (persistent rules, encoding tools, project knowledge). Decisions and open questions: [docs/decisions.md](docs/decisions.md).
+It merges three earlier sources: ELE's `METHODE-GENERIQUE` (multi-session "chantier" method), NDZ's `IA` (master prompt and task prompts) and JNO's `IA Guidelines` (persistent rules, encoding tools, project knowledge). Decisions and open questions: [docs/decisions.md](docs/decisions.md).
 
 ## What's in the repository
 

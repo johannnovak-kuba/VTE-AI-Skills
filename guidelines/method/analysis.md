@@ -1,6 +1,6 @@
 # Analysis
 
-Work type A in [workflows](workflows.md): understand a need, compare what exists with what is expected, propose options, estimate, then **stop** so a human chooses. Used for Analysis cards and for the analysis step of a US, TS, Bug or Dev subtask. Sources: Nico's *Analyser une demande*, *Comprendre un fonctionnement existant*, *Analyser l'impact*, *Comparer des solutions* prompts; Eloi's `CADRAGE.md`. Decisions D3, D5, D6 in [decisions](../../docs/decisions.md).
+Work type A in [workflows](workflows.md): understand a need, compare what exists with what is expected, propose options, estimate, then **stop** so a human chooses. Used for Analysis cards and for the analysis step of a US, TS, Bug or Dev subtask. Sources: NDZ's *Analyser une demande*, *Comprendre un fonctionnement existant*, *Analyser l'impact*, *Comparer des solutions* prompts; ELE's `CADRAGE.md`. Decisions D3, D5, D6 in [decisions](../../docs/decisions.md).
 
 ## Rules
 

@@ -1,6 +1,6 @@
 # Estimates
 
-How the AI estimates effort (D3 in [decisions](../../docs/decisions.md)). An estimate is a **proposal, never a commitment**. Source: Eloi's `DECOUPAGE-JIRA.md` (§ 3, § 5).
+How the AI estimates effort (D3 in [decisions](../../docs/decisions.md)). An estimate is a **proposal, never a commitment**. Source: ELE's `DECOUPAGE-JIRA.md` (§ 3, § 5).
 
 ## Which format
 

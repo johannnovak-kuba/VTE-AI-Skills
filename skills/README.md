@@ -42,6 +42,6 @@ Skills follow the open [Agent Skills specification](https://agentskills.io/speci
 | `kuba-chantier` | Scoping of a large piece of work into a parent note and subtasks, with a detailed estimate table ([estimates](../guidelines/method/estimates.md#detailed-table)) | Manual only | 5 | planned |
 | `kuba-subtask` | Start a subtask from its parent note | Auto + manual | 5 | planned |
 | `kuba-api-scenario` | PowerShell API scenarios with OAuth and reports (work type F) | Auto + manual | 5 | planned |
-| `kuba-investigation`, `kuba-api-data`, `kuba-frontend`, `kuba-review`, `kuba-delivery`, `kuba-architecture` | Task families from Nico's prompts (work type E: `kuba-investigation`) | Auto + manual | 5 | planned |
+| `kuba-investigation`, `kuba-api-data`, `kuba-frontend`, `kuba-review`, `kuba-delivery`, `kuba-architecture` | Task families from NDZ's prompts (work type E: `kuba-investigation`) | Auto + manual | 5 | planned |
 
 Names of planned skills are provisional until each skill is written.

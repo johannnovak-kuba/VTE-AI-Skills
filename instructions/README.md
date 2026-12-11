@@ -10,7 +10,7 @@ Keep these files **short**: they cost context in every session. Put details in `
 
 | File | Content | Source | Status |
 |---|---|---|---|
-| [`00-core.instructions.md`](00-core.instructions.md) | Assistant behaviour: facts vs hypotheses vs decisions, no invention, design, estimates, code changes, verification, token economy, communication | Nico, master prompt (condensed; deliverable-specific parts go to skills) | done |
-| [`10-rules.instructions.md`](10-rules.instructions.md) | Non-negotiables: session start (language, autonomy mode, Jira card), autonomy, source control (commits only in a dedicated worktree, opt-in, never push), Jira approvals and statuses, secrets, file encoding, notes, end of task | Johann + Eloi | done |
+| [`00-core.instructions.md`](00-core.instructions.md) | Assistant behaviour: facts vs hypotheses vs decisions, no invention, design, estimates, code changes, verification, token economy, communication | NDZ, master prompt (condensed; deliverable-specific parts go to skills) | done |
+| [`10-rules.instructions.md`](10-rules.instructions.md) | Non-negotiables: session start (language, autonomy mode, Jira card), autonomy, source control (commits only in a dedicated worktree, opt-in, never push), Jira approvals and statuses, secrets, file encoding, notes, end of task | JNO + ELE | done |
 
 Rule of thumb: a rule goes here only if missing it once would cause damage (lost data, commit, leaked secret, corrupted encoding). Everything else is a skill.
