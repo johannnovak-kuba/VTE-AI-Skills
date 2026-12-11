@@ -4,5 +4,5 @@ Starting points copied when creating something new. Copy, then fill in; never ed
 
 | Template | Use |
 |---|---|
-| [`skill/SKILL.md`](skill/SKILL.md) | New skill: copy the folder to `skills/<skill-name>/`, then follow [Writing a skill](../skills/README.md#writing-a-skill) |
+| [`skill/SKILL.template.md`](skill/SKILL.template.md) | New skill: copy it to `skills/<skill-name>/SKILL.md`, then follow [Writing a skill](../skills/README.md#writing-a-skill) |
 | [`notes/`](notes/README.md) | Ticket note, chantier parent note, manual tests (planned, phase 5) |

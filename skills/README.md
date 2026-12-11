@@ -17,7 +17,7 @@ Skills follow the open [Agent Skills specification](https://agentskills.io/speci
 
 ## Writing a skill
 
-1. Copy [`templates/skill/SKILL.md`](../templates/skill/SKILL.md) to `skills/<skill-name>/SKILL.md`.
+1. Copy [`templates/skill/SKILL.template.md`](../templates/skill/SKILL.template.md) to `skills/<skill-name>/SKILL.md` (the template is not named `SKILL.md`, so Copilot does not load it as a skill).
 2. Write the `description`: **what** the skill does and **when** to use it, with the keywords a user would type. The agent picks skills from this text only.
 3. Keep `SKILL.md` short: steps and pointers. Put the reference text in `guidelines/` and link it with a relative path (`../../guidelines/...`).
 4. Put the scripts in `skills/<skill-name>/scripts/` and call them with paths relative to the skill folder.
@@ -29,14 +29,14 @@ Skills follow the open [Agent Skills specification](https://agentskills.io/speci
 | Skill | Purpose | Invocation | Phase | Status |
 |---|---|---|---|---|
 | [`kuba-jira`](kuba-jira/SKILL.md) | Read Jira cards (read-only MCP); draft cards, subtask descriptions (NRAD/I/NRFI/V), comments and status proposals | Auto + manual | 3 | done |
-| `kuba-analysis` | Work type A: existing vs expected, options, estimate, stop | Auto + manual | 3 | planned |
+| [`kuba-analysis`](kuba-analysis/SKILL.md) | Work type A: existing vs expected, impacts, options, tests, questions, estimate, stop | Auto + manual | 3 | done |
 | `kuba-dev` | Work types B/C: worktree, batches, post-validation, hand-off | Auto + manual | 3 | planned |
 | `kuba-dev-check` | Work type D: post-validation of someone else's change | Auto + manual | 3 | planned |
 | `kuba-code-edit` | Encoding-safe edits of C++/C# files (`Edit-CodeFile.ps1`, `check_file_encoding.ps1`) | Auto | 3 | planned |
 | `kuba-obsidian-note` | Ticket note format (overview + journal) and writer script | Auto | 3 | planned |
 | `kuba-git-branch` | Branch naming and creation from the trunk | Auto | 3 | planned |
 | `kuba-api-docs` | Stoplight / KUBA-Docs contracts | Auto | 3 | planned |
-| `kuba-estimate` | Short range or detailed per-item table | Auto + manual | 3 | planned |
+| `kuba-estimate` | Estimate on its own request ([estimates guideline](../guidelines/method/estimates.md); `kuba-analysis` already uses it) | Auto + manual | 3 | planned (may be dropped) |
 | `kuba-end-of-task` | Pending diff, suggested commit message, memory and guideline updates | Auto | 3 | planned |
 | `kuba-wssales-*` | Build, tests, test harness, dump analysis, TestAuto reports | Auto | 4 | planned |
 | `kuba-sbi-*`, `kuba-tpvblack-*`, `kuba-hal-*`, `kuba-wscustomer-*` | Software knowledge | Auto | 4 | planned |

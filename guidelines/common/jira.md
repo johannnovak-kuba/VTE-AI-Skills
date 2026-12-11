@@ -82,7 +82,7 @@ A nested bullet list, ready to paste, in the order NRAD, I, NRFI, V (D6). No Mar
 - An empty section done elsewhere: `Done in KUBA-xxxxx <CODE>`. Otherwise: `No change needed: <reason>`.
 - For each test item, describe the behaviour checked, the conditions, how to test and the expected result.
 - Batches: at most 6 files and 1,000 diff lines each; one batch = one commit, `[KUBA-xxxxx] <CODE> : <message>`.
-- Estimates stay out of titles and item texts; put them in a table after the list when asked (D3).
+- Estimates stay out of titles and item texts; put them in a table after the list when asked ([estimates](../method/estimates.md#detailed-table)).
 
 ### Splitting a parent card
 

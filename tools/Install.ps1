@@ -6,12 +6,14 @@
     All paths are resolved from this script's location (<repo>\tools): clone the repository anywhere, then run it.
 
     Install:
-      - registers <repo>\skills as a Copilot skill directory ("copilot skill add"; running it twice is harmless);
+      - registers the repository root as a Copilot skill directory ("copilot skill add"; running it twice is harmless).
+        It finds skills\<name>\SKILL.md and lets skills read guidelines\ without a prompt each session;
       - asks for your preferences (first run, or when you choose to change them) and writes them to
         %USERPROFILE%\.vte-ai-skills\preferences.instructions.md (hidden folder, outside the repository);
       - adds <repo>\instructions and the preferences folder to the user environment variable
         COPILOT_CUSTOM_INSTRUCTIONS_DIRS (comma-separated list; other entries are kept);
-      - adds the Atlassian MCP server "atlassian" (Jira, read-only tools) if it is not configured yet.
+      - adds the Atlassian MCP server "atlassian" (Jira, read-only tools) if it is not configured yet;
+      - offers to sign in to Jira: starts Copilot with "/mcp auth atlassian" (sign in, then type /exit).
 
     Uninstall (-Uninstall): removes the skill directory and both folders from COPILOT_CUSTOM_INSTRUCTIONS_DIRS.
     Keeps your preferences (add -RemovePreferences to delete them) and the Atlassian server
@@ -41,6 +43,10 @@
     Folder for ticket notes (your Obsidian vault, for example). Asked if omitted;
     default: %USERPROFILE%\.vte-ai-skills\notes.
 
+.PARAMETER JiraSignIn
+    Start Copilot with "/mcp auth atlassian" at the end so you sign in to Jira (yes or no). Asked if omitted;
+    the default answer is yes when the Jira server has just been added.
+
 .EXAMPLE
     .\tools\Install.ps1 -WhatIf
     Shows what would change, changes nothing.
@@ -50,7 +56,7 @@
     Installs, asking for the preferences that are not set yet.
 
 .EXAMPLE
-    .\tools\Install.ps1 -Language French -Autonomy step-by-step -WorktreeCommits no -Trigram ABC -NotesDir D:\Vault
+    .\tools\Install.ps1 -Language French -Autonomy step-by-step -WorktreeCommits no -Trigram ABC -NotesDir D:\Vault -JiraSignIn no
     Installs without asking.
 
 .EXAMPLE
@@ -64,7 +70,8 @@ param(
     [ValidateSet('step-by-step', 'autonomous')][string]$Autonomy,
     [ValidateSet('yes', 'no')][string]$WorktreeCommits,
     [ValidatePattern('^[A-Za-z]{3}$')][string]$Trigram,
-    [string]$NotesDir
+    [string]$NotesDir,
+    [ValidateSet('yes', 'no')][string]$JiraSignIn
 )
 
 $ErrorActionPreference = 'Stop'
@@ -116,12 +123,12 @@ function Test-SamePath([string]$A, [string]$B) {
     (Get-NormalizedPath $A) -ieq (Get-NormalizedPath $B)
 }
 
-function Invoke-Copilot([string[]]$Arguments) {
+function Invoke-Copilot([string[]]$Arguments, [switch]$Quiet) {
     # Failures are handled through the exit code, even if the user's profile turns native errors into exceptions.
     $PSNativeCommandUseErrorActionPreference = $false
     $output = & copilot @Arguments 2>&1 | ForEach-Object { "$_" }
     $code = $LASTEXITCODE
-    $output | ForEach-Object { Write-Host "  $_" }
+    if (-not $Quiet) { $output | ForEach-Object { Write-Host "  $_" } }
     return $code
 }
 
@@ -205,14 +212,17 @@ if ($NotesDir) { $NotesDir = Get-NormalizedPath $NotesDir }
 if ($Trigram) { $Trigram = $Trigram.ToUpperInvariant() }
 
 # --- Skills ------------------------------------------------------------------
+# The root (not skills\) is registered: Copilot then lets skills read guidelines\ without asking.
 $verb = if ($Uninstall) { 'remove' } else { 'add' }
-if ($PSCmdlet.ShouldProcess($skillsDir, "copilot skill $verb")) {
-    Write-Host "Skills: copilot skill $verb '$skillsDir'"
-    $code = Invoke-Copilot @('skill', $verb, $skillsDir)
+if ($PSCmdlet.ShouldProcess($repoRoot, "copilot skill $verb")) {
+    Write-Host "Skills: copilot skill $verb '$repoRoot'"
+    $code = Invoke-Copilot @('skill', $verb, $repoRoot)
     if ($code -ne 0) {
         if ($Uninstall) { Write-Warning "copilot skill remove returned $code (the folder was probably not registered)." }
         else { throw "copilot skill add failed with exit code $code." }
     }
+    # Earlier versions registered skills\; drop it so skills are not listed twice.
+    $null = Invoke-Copilot @('skill', 'remove', $skillsDir) -Quiet
 }
 
 # --- Preferences -------------------------------------------------------------
@@ -314,6 +324,7 @@ else {
 }
 
 # --- Jira (Atlassian MCP server, read-only) ----------------------------------
+$jiraAdded = $false
 if (-not $Uninstall) {
     $PSNativeCommandUseErrorActionPreference = $false
     $json = & copilot mcp get $atlassianName --json 2>$null
@@ -322,6 +333,7 @@ if (-not $Uninstall) {
             Write-Host "Jira: adding the Atlassian MCP server '$atlassianName' with read-only tools."
             $code = Invoke-Copilot @('mcp', 'add', '--transport', 'http', '--tools', $atlassianTools, $atlassianName, $atlassianUrl)
             if ($code -ne 0) { throw "copilot mcp add failed with exit code $code." }
+            $jiraAdded = $true
         }
     }
     else {
@@ -336,13 +348,32 @@ if (-not $Uninstall) {
     }
 }
 
+# --- Jira sign-in --------------------------------------------------------------
+# Copilot CLI has no command-line sign-in for MCP servers: start an interactive session that runs the slash command.
+if (-not $Uninstall -and -not $WhatIfPreference) {
+    $signInCommand = "copilot -i `"/mcp auth $atlassianName`""
+    $signIn = if ($JiraSignIn) { $JiraSignIn }
+              else { Read-Choice 'Sign in to Jira now (first time only)?' @('yes', 'no') $(if ($jiraAdded) { 'yes' } else { 'no' }) }
+    if ($signIn -eq 'yes' -and [Console]::IsInputRedirected) {
+        Write-Warning "Jira: sign-in needs an interactive terminal. Run later: $signInCommand"
+    }
+    elseif ($signIn -eq 'yes') {
+        Write-Host ''
+        Write-Host 'Jira: starting Copilot. Sign in with your KUBA Atlassian account in the browser, then type /exit to come back.'
+        Write-Host '      If Copilot asks whether to trust the folder, answer Yes.'
+        Push-Location $repoRoot
+        try { & copilot -i "/mcp auth $atlassianName" }
+        finally { Pop-Location }
+    }
+    else {
+        Write-Host "Jira: to sign in later, run: $signInCommand"
+    }
+}
+
 # --- Summary -----------------------------------------------------------------
 if (-not $WhatIfPreference) {
     $final = [Environment]::GetEnvironmentVariable($envName, 'User')
     Write-Host ''
     Write-Host "$envName (User) = $(if ($final) { $final } else { '<not set>' })"
     Write-Host 'Restart your terminal and Copilot CLI, then check with: copilot skill list ; copilot instruction list'
-    if (-not $Uninstall) {
-        Write-Host "First time only: in a Copilot session, run '/mcp auth $atlassianName' and sign in to Jira."
-    }
 }

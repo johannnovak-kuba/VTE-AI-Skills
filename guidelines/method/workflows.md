@@ -68,12 +68,7 @@ flowchart TD
 
 ### A. Analysis
 
-1. Read the card, its parent, linked cards and comments.
-2. Read the code involved; write down **existing vs expected**.
-3. Propose options. Always include the **simple option** that fits the current code; weigh it against an **architectural option** that lasts longer and handles more cases in a standard way. Recommend one, with reasons.
-4. Estimate (D3): short range for simple or medium tasks; detailed per-item table for large ones.
-5. For a parent card: list the subtasks (NRAD/I/NRFI/V, D6), their services and dependencies. Non-VTE work is listed as an external dependency.
-6. **Stop**: the human chooses. Draft the Jira comment; propose ANALYSIS CHECK.
+Read the card and the code, compare existing vs expected, propose the simple option and, when relevant, an architectural one, estimate (D3), list the subtasks for a parent card, then **stop**: the human chooses. Details: [analysis](analysis.md) and [estimates](estimates.md).
 
 ### B/C. Development
 
