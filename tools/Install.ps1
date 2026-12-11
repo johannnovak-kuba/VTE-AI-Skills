@@ -176,7 +176,9 @@ function Get-PreferencesContent([System.Collections.IDictionary]$Prefs) {
         '|---|---|'
         $rows
         ''
-        '- **Language**: default chat language; answer in the language the user writes in. Files stay in English.'
+        "VTE-AI-Skills repository: ``$repoRoot``. Paths such as ``guidelines/...`` in the VTE-AI-Skills instructions are relative to it."
+        ''
+        '- **Language**: default chat language; answer in the language the user writes in. VTE-AI-Skills files stay in English; elsewhere follow the project''s language.'
         '- **Autonomy default**: `step-by-step` (plan, then ask before each step) or `autonomous`. Announce it at session start without waiting for an answer.'
         '- **Worktree commits**: `yes` allows commits only in a dedicated worktree, never pushing; `no` means never commit.'
         '- **Trigram**: used in branch names.'
