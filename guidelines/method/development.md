@@ -53,6 +53,7 @@ Never run a command that writes to the repository URL.
 4. For each batch:
    1. Edit:
       - preserve the encoding, the BOM and the line endings;
+      - C++, C# and project files only with `kuba-code-edit` ([file encoding](../common/file-encoding.md));
       - follow `guidelines/software/<name>/` (coding style, protected files, edit tools);
       - do not refactor anything outside the batch.
    2. Build the **whole solution**.

@@ -32,12 +32,13 @@ Skills follow the open [Agent Skills specification](https://agentskills.io/speci
 | [`kuba-analysis`](kuba-analysis/SKILL.md) | Work type A: existing vs expected, impacts, options, tests, questions, estimate, stop | Auto + manual | 3 | done |
 | [`kuba-dev`](kuba-dev/SKILL.md) | Work types B/C: worktree, baseline, batches, post-validation, hand-off | Auto + manual | 3 | done |
 | [`kuba-dev-check`](kuba-dev-check/SKILL.md) | Work type D: read-only post-validation of someone else's change, findings by severity, proposed verdict | Auto + manual | 3 | done |
-| `kuba-code-edit` | Encoding-safe edits of C++/C# files (`Edit-CodeFile.ps1`, `check_file_encoding.ps1`) | Auto | 3 | planned |
+| [`kuba-code-edit`](kuba-code-edit/SKILL.md) | Encoding-safe edits of C++/C# files (`Edit-CodeFile.ps1`, `check_file_encoding.ps1`) | Auto | 3 | done |
 | [`kuba-obsidian-note`](kuba-obsidian-note/SKILL.md) | Ticket note: find or create, Overview and Journal, `Write-Note.ps1` writer script, resume | Auto | 3 | done |
 | [`kuba-git-branch`](kuba-git-branch/SKILL.md) | Branch name and creation from a fresh `origin/main`, without upstream: a worktree when the AI codes, exact commands for the user to run when the user codes | Auto | 3 | done |
 | `kuba-api-docs` | Stoplight / KUBA-Docs contracts | Auto | 3 | planned |
 | [`kuba-end-of-task`](kuba-end-of-task/SKILL.md) | Read-only wrap-up of pending changes (AI worktree or user working copy): light post-validation, commit message, note, memory and guideline suggestions; reused by `kuba-dev` step 9 | Auto | 3 | done |
-| `kuba-wssales-*` | Build, tests, test harness, dump analysis, TestAuto reports | Auto | 4 | planned |
+| [`kuba-wssales-build`](kuba-wssales-build/SKILL.md) | ServeurVente / WSSales x86 build and unit tests (`Build-SaleServer.ps1`): Visual Studio with the right toolset, IIS Express check, short error triage, `Debug.Assert` dialog suppressed | Auto | 4 | done |
+| `kuba-wssales-*` | Test harness, TestAuto reports | Auto | 4 | planned |
 | `kuba-sbi-*`, `kuba-tpvblack-*`, `kuba-hal-*`, `kuba-wscustomer-*` | Software knowledge | Auto | 4 | planned |
 | `kuba-chantier` | Scoping of a large piece of work into a parent note and subtasks, with a detailed estimate table ([estimates](../guidelines/method/estimates.md#detailed-table)) | Manual only | 5 | planned |
 | `kuba-subtask` | Start a subtask from its parent note | Auto + manual | 5 | planned |

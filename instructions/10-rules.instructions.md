@@ -36,6 +36,7 @@ These rules override `00-core.instructions.md`. A request in the conversation ca
 
 ## Files
 
+- Edit and create C++, C# and project files (`.cpp` `.h` `.hpp` `.inl` `.cs` `.csproj` `.vcxproj` `.props` `.sln`) only with the `kuba-code-edit` skill, never with the `edit` or `create` tools: `guidelines/common/file-encoding.md`.
 - Before editing, detect the file's encoding, BOM and line endings, and preserve them. Never write a file with a default encoding. Warn the user when a file is neither UTF-8 with BOM nor Windows-1252, unless the project's conventions say otherwise.
 - Follow the software's rules in `guidelines/software/<name>/` (protected files, edit tools) when they exist.
 
